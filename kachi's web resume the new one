@@ -1,0 +1,470 @@
+### Updated portfolio template (name changed to Kachi; added ratio utilities, extra @media examples, and a new nav link)
+
+```html
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kachi — UI/UX Designer & Frontend Developer</title>
+  <meta name="description" content="Portfolio of Kachi — Nigerian UI/UX designer with frontend development expertise (HTML, CSS, JavaScript, React)." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F7F9FB;
+      --surface:#FFFFFF;
+      --primary:#0F1724;
+      --accent:#00BFA6;
+      --highlight:#FF6B6B;
+      --muted:#6B7280;
+      --radius:12px;
+      --max-width:1100px;
+      --gap:1.25rem;
+      --break-sm:600px;
+      --break-md:760px;
+      --break-lg:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#ffffff);
+      color:var(--primary);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:2rem;
+      display:flex;
+      justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--highlight));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.05rem;
+      box-shadow:0 6px 18px rgba(15,23,36,.08);
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:1rem;font-weight:600;font-size:.95rem}
+    nav a:focus,nav a:hover{color:var(--primary);outline:none}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;padding:2rem;border-radius:var(--radius);background:var(--surface);box-shadow:0 8px 30px rgba(15,23,36,.04)}
+    .hero-inner{display:flex;flex-direction:column;gap:.75rem}
+    .name{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700}
+    .tagline{color:var(--muted);font-size:1.05rem}
+    .cta{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:10px;background:linear-gradient(90deg,var(--accent),#00E0C0);color:white;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,191,166,.12);transition:transform .18s ease,box-shadow .18s ease}
+    .cta:active{transform:translateY(1px)}
+    .cta:focus{outline:3px solid rgba(0,191,166,.18)}
+    .hero-meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+    /* Layout sections */
+    section{margin-top:1.75rem}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:1.25rem}
+    .card{background:var(--surface);padding:1rem;border-radius:12px;box-shadow:0 6px 20px rgba(15,23,36,.04)}
+    /* Ratio utilities (responsive aspect ratios) */
+    .ratio{position:relative;width:100%;overflow:hidden;border-radius:8px;background:#eef6f9}
+    .ratio > img, .ratio > .content{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    }
+    /* Utility classes for common ratios */
+    .ratio-16-9{aspect-ratio:16/9}
+    .ratio-4-3{aspect-ratio:4/3}
+    .ratio-1-1{aspect-ratio:1/1}
+    /* Portfolio */
+    .projects{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem}
+    .project{
+      display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .project img{width:100%;height:220px;object-fit:cover;display:block}
+    .project .p-body{padding:1rem}
+    .project h4{margin:.25rem 0}
+    .project p{color:var(--muted);font-size:.95rem;margin:0}
+    .project .links{margin-top:.75rem;display:flex;gap:.5rem}
+    .btn-ghost{padding:.5rem .7rem;border-radius:8px;border:1px solid rgba(11,18,32,.06);background:transparent;color:var(--primary);font-weight:600;text-decoration:none}
+    .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,36,.06)}
+    /* Skills */
+    .skills{display:flex;flex-direction:column;gap:.6rem}
+    .skill-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+    .skill-name{font-weight:600;color:var(--primary)}
+    .meter{height:10px;background:#E6EEF6;border-radius:999px;flex:1;margin-left:1rem;overflow:hidden}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--highlight));border-radius:999px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+    /* Timeline */
+    .timeline{position:relative;padding-left:1rem;border-left:2px dashed rgba(11,18,32,.06)}
+    .timeline-item{position:relative;padding:1rem 1rem 1rem 1.25rem;margin-bottom:1rem}
+    .timeline-item::before{content:"";position:absolute;left:-11px;top:1.1rem;width:18px;height:18px;border-radius:50%;background:var(--surface);border:4px solid var(--accent)}
+    .role{font-weight:700}
+    .company{color:var(--muted);font-size:.95rem}
+    /* Contact */
+    form{display:grid;gap:.75rem}
+    label{font-size:.9rem;font-weight:600;color:var(--primary)}
+    input,textarea{padding:.7rem;border-radius:8px;border:1px solid rgba(11,18,32,.08);font-size:1rem}
+    textarea{min-height:120px;resize:vertical}
+    .socials{display:flex;gap:.6rem;align-items:center}
+    .socials a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem;border-radius:8px;text-decoration:none;color:var(--primary);border:1px solid rgba(11,18,32,.04);background:transparent}
+    /* Footer */
+    footer{margin-top:2rem;color:var(--muted);font-size:.95rem;text-align:center}
+    /* Responsive */
+    @media (min-width: var(--break-md)){
+      .grid-2{grid-template-columns:1fr 360px}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr 360px}
+    }
+    @media (min-width: var(--break-lg)){
+      .projects{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Additional @media examples requested by user */
+    /* Example: small screens adjustments */
+    @media (max-width: 599px){
+      body{padding:1rem}
+      .logo{width:44px;height:44px}
+      nav a{margin-left:.6rem;font-size:.9rem}
+    }
+    /* Example: prefers-color-scheme (dark mode) */
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#071021;
+        --surface:#0b1220;
+        --primary:#E6F7F1;
+        --muted:#9AA6B2;
+      }
+      body{background:linear-gradient(180deg,var(--bg),#02040a)}
+      .card{box-shadow:0 8px 30px rgba(0,0,0,.6)}
+      .logo{box-shadow:0 6px 18px rgba(0,0,0,.6)}
+    }
+    /* Example: hover-capable devices */
+    @media (hover: hover) and (pointer: fine){
+      .project:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(15,23,36,.08)}
+      .btn-ghost:hover{background:rgba(0,191,166,.06)}
+    }
+    /* Example: coarse pointer (touch) */
+    @media (pointer: coarse){
+      .cta{padding:.9rem 1.1rem}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important}
+    }
+    /* Focus visible */
+    :focus{outline:2px solid transparent}
+    :focus-visible{outline:3px solid rgba(0,191,166,.18);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">K</div>
+        <div>
+          <div style="font-weight:700">Kachi</div>
+          <div style="font-size:.85rem;color:var(--muted)">Nigerian UI/UX Designer • Frontend Developer</div>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <!-- New nav link requested -->
+        <a href="#resume">Resume</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <h1 id="hero-heading" class="name">Kachi — UI/UX Designer</h1>
+        <p class="tagline">Designing intuitive interfaces and building polished frontend experiences with HTML, CSS, JavaScript, and React.</p>
+        <div class="hero-meta" role="list">
+          <div role="listitem">Available for freelance and full-time roles</div>
+          <div role="listitem">Based in Lagos, Nigeria</div>
+        </div>
+        <div style="margin-top:1rem">
+          <a class="cta" href="#contact" id="cta-contact">Work with me</a>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Quick stats">
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>6+</strong><div style="color:var(--muted);font-size:.9rem">Years experience</div></div>
+            <div><strong>20+</strong><div style="color:var(--muted);font-size:.9rem">Projects shipped</div></div>
+          </div>
+          <div style="margin-top:.6rem;color:var(--muted);font-size:.95rem">Frontend focus: accessible, performant, and component-driven UIs.</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-heading">
+      <h3 id="about-heading">About</h3>
+      <div class="grid-2" style="margin-top:.75rem">
+        <div class="card">
+          <p style="margin-top:0">
+            I’m Kachi, a UI/UX designer from Nigeria with a strong frontend development background. I design user-centered interfaces and implement them as responsive, accessible web experiences.
+          </p>
+          <p style="color:var(--muted)">
+            My workflow blends research, wireframing, and high-fidelity prototyping with hands-on frontend implementation using HTML, CSS, JavaScript, and React. I focus on performance, accessibility, and maintainable component design.
+          </p>
+          <ul style="color:var(--muted);margin-top:.6rem">
+            <li>Design: user research, wireframes, prototypes, usability testing</li>
+            <li>Frontend: semantic HTML, modern CSS (Flexbox, Grid), JavaScript, React, component libraries</li>
+            <li>Collaboration: design systems, version control, cross-functional teams</li>
+          </ul>
+        </div>
+
+        <div class="card" aria-hidden="false">
+          <h4 style="margin:0 0 .5rem 0">Selected tools</h4>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0F1724"/></svg>
+              <div>
+                <div style="font-weight:700">Figma</div>
+                <div style="color:var(--muted);font-size:.9rem">Prototyping & design systems</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FF6B6B"/></svg>
+              <div>
+                <div style="font-weight:700">Adobe XD</div>
+                <div style="color:var(--muted);font-size:.9rem">Prototyping & animation</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#00BFA6"/></svg>
+              <div>
+                <div style="font-weight:700">Sketch</div>
+                <div style="color:var(--muted);font-size:.9rem">UI design & symbols</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" aria-labelledby="portfolio-heading">
+      <h3 id="portfolio-heading">Portfolio</h3>
+      <div class="projects" style="margin-top:.75rem">
+        <!-- Project 1 (uses ratio utility) -->
+        <article class="project" aria-labelledby="p1-title">
+          <div class="ratio ratio-16-9" aria-hidden="false">
+            <img src="/assets/project1.jpg" alt="Screenshot of Project One UI" loading="lazy">
+          </div>
+          <div class="p-body">
+            <h4 id="p1-title">Project One — Design System & React Library</h4>
+            <p>Built a scalable design system and component library in React; improved consistency and reduced dev time.</p>
+            <div class="links">
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Case study</a>
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Live demo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project" aria-labelledby="p2-title">
+          <div class="ratio ratio-4-3" aria-hidden="false">
+            <img src="/assets/project2.jpg" alt="Mobile app prototype screenshot" loading="lazy">
+          </div>
+          <div class="p-body">
+            <h4 id="p2-title">Project Two — Mobile UX Redesign</h4>
+            <p>Redesigned onboarding flow; increased activation by 28% through simplified interactions and microcopy.</p>
+            <div class="links">
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Case study</a>
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Prototype</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project" aria-labelledby="p3-title">
+          <div class="ratio ratio-1-1" aria-hidden="false">
+            <img src="/assets/project3.jpg" alt="Dashboard UI screenshot" loading="lazy">
+          </div>
+          <div class="p-body">
+            <h4 id="p3-title">Project Three — Analytics Dashboard</h4>
+            <p>Designed and implemented a responsive analytics dashboard with accessible charts and keyboard navigation.</p>
+            <div class="links">
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Case study</a>
+              <a class="btn-ghost" href="#" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h3 id="skills-heading">Skills</h3>
+      <div class="grid-2" style="margin-top:.75rem">
+        <div class="card">
+          <h4 style="margin-top:0">Design Tools</h4>
+          <div class="skills" style="margin-top:.6rem">
+            <div class="skill-row"><div class="skill-name">Figma</div><div class="meter" aria-hidden="true"><i style="width:92%"></i></div></div>
+            <div class="skill-row"><div class="skill-name">Adobe XD</div><div class="meter" aria-hidden="true"><i style="width:78%"></i></div></div>
+            <div class="skill-row"><div class="skill-name">Sketch</div><div class="meter" aria-hidden="true"><i style="width:70%"></i></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Frontend Skills</h4>
+          <div class="skills" style="margin-top:.6rem">
+            <div class="skill-row"><div class="skill-name">HTML & Semantic Markup</div><div class="meter" aria-hidden="true"><i style="width:98%"></i></div></div>
+            <div class="skill-row"><div class="skill-name">CSS (Grid, Flexbox, Animations)</div><div class="meter" aria-hidden="true"><i style="width:94%"></i></div></div>
+            <div class="skill-row"><div class="skill-name">JavaScript & ESNext</div><div class="meter" aria-hidden="true"><i style="width:88%"></i></div></div>
+            <div class="skill-row"><div class="skill-name">React & Component Architecture</div><div class="meter" aria-hidden="true"><i style="width:86%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <h3 id="experience-heading">Experience</h3>
+      <div class="card timeline" style="margin-top:.75rem">
+        <div class="timeline-item">
+          <div class="role">Senior UI/UX Designer — Acme Co</div>
+          <div class="company">2021 — Present • Lagos</div>
+          <p style="color:var(--muted);margin-top:.5rem">Led design system initiative; collaborated with frontend team to implement a React component library and accessibility guidelines.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="role">Product Designer — BrightApps</div>
+          <div class="company">2017 — 2021 • Cape Town</div>
+          <p style="color:var(--muted);margin-top:.5rem">Owned end-to-end product design for mobile and web; introduced A/B testing and improved onboarding conversion.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="role">Frontend Developer — Freelance</div>
+          <div class="company">2014 — 2017 • Remote</div>
+          <p style="color:var(--muted);margin-top:.5rem">Built responsive websites and interactive prototypes; focused on performance and semantic markup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume anchor (linked from nav) -->
+    <section id="resume" aria-labelledby="resume-heading">
+      <h3 id="resume-heading">Resume</h3>
+      <div class="card" style="margin-top:.75rem">
+        <p style="margin:0;color:var(--muted)">Downloadable resume or summary can go here. Replace with a PDF link or embed when ready.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h3 id="contact-heading">Contact</h3>
+      <div class="grid-2" style="margin-top:.75rem">
+        <div class="card">
+          <form id="contact-form" aria-label="Contact form">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required aria-required="true" placeholder="Your name">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required aria-required="true" placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required aria-required="true" placeholder="Tell me about your project"></textarea>
+            </div>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <button type="submit" class="cta" style="background:linear-gradient(90deg,var(--primary),#2b3a4a);">Send message</button>
+              <div style="color:var(--muted);font-size:.95rem">Or email: <strong style="color:var(--primary)">kachi@portfolio.com</strong></div>
+            </div>
+            <div id="form-status" role="status" aria-live="polite" style="color:var(--muted);margin-top:.5rem"></div>
+          </form>
+        </div>
+
+        <aside class="card" aria-label="Contact details">
+          <h4 style="margin-top:0">Get in touch</h4>
+          <p style="color:var(--muted)">I’m available for freelance and full-time opportunities. I respond within 48 hours.</p>
+
+          <div style="margin-top:1rem">
+            <div style="font-weight:700">Contact</div>
+            <div style="color:var(--muted);margin-top:.25rem">Email: <a href="mailto:kachi@portfolio.com">kachi@portfolio.com</a></div>
+            <div style="color:var(--muted);margin-top:.25rem">X: <a href="https://x.com/kachiUX" target="_blank" rel="noopener">@kachiUX</a></div>
+            <div style="color:var(--muted);margin-top:.25rem">LinkedIn: <a href="https://www.linkedin.com/in/kachi" target="_blank" rel="noopener">/in/kachi</a></div>
+          </div>
+
+          <div style="margin-top:1rem">
+            <div style="font-weight:700">Location</div>
+            <div style="color:var(--muted);margin-top:.25rem">Lagos, Nigeria</div>
+          </div>
+
+          <div style="margin-top:1rem">
+            <div style="font-weight:700">Social</div>
+            <div class="socials" style="margin-top:.5rem">
+              <a href="https://x.com/kachiUX" target="_blank" rel="noopener" aria-label="X profile">@kachiUX</a>
+              <a href="https://www.linkedin.com/in/kachi" target="_blank" rel="noopener" aria-label="LinkedIn profile">LinkedIn</a>
+              <a href="https://dribbble.com/kachi" target="_blank" rel="noopener" aria-label="Dribbble profile">Dribbble</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>Kachi</strong> — UI/UX Designer & Frontend Developer</div>
+      <div style="margin-top:.4rem;color:var(--muted)">Designed for accessibility and performance</div>
+    </footer>
+  </div>
+
+  <script>
+    // Minimal JS for interactivity: form handling, smooth scroll, reveal on load
+    (function(){
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',function(e){
+          const href = this.getAttribute('href');
+          if(!href || href === '#') return;
+          const target = document.querySelector(href);
+          if(target){
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth',block:'start'});
+            history.replaceState(null,'',href);
+          }
+        });
+      });
+
+      // Simple form submit handler (replace with real endpoint)
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const data = new FormData(form);
+        if(!data.get('name') || !data.get('email') || !data.get('message')){
+          status.textContent = 'Please complete all fields.';
+          return;
+        }
+        status.textContent = 'Sending...';
+        setTimeout(()=>{
+          status.textContent = 'Thanks — your message has been received. I will reply within 48 hours.';
+          form.reset();
+        }, 900);
+      });
+
+      // Reveal animation for project meters
+      window.addEventListener('load', ()=>{
+        document.querySelectorAll('.meter > i').forEach(el=>{
+          const w = el.style.width || '0%';
+          el.style.width = '0%';
+          setTimeout(()=> el.style.width = w, 120);
+        });
+      });
+
+      // Respect reduced motion
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(reduce.matches){
+        document.documentElement.style.scrollBehavior = 'auto';
+      }
+    })();
+  </script>
+</body>
+</html>
+```
